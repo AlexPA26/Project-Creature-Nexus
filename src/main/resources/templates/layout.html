@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · Creature Nexus'"></title>
+  <link rel="stylesheet" th:href="@{/css/creature-nexus.css}">
+</head>
+
+<body>
+<header th:fragment="cabecera(pagina)" class="cabecera">
+  <div class="contenedor cabecera-interior">
+    <a class="marca" th:href="@{/inicio}" aria-label="Go to home">
+      <span class="marca-simbolo" aria-hidden="true"><span></span><span></span><span></span></span>
+      Creature Nexus
+    </a>
+
+    <nav class="nav-principal" aria-label="Main navigation">
+      <a class="nav-enlace" th:classappend="${pagina == 'cartas'} ? ' es-actual'" th:href="@{/cartas}">Cards</a>
+      <a class="nav-enlace" th:classappend="${pagina == 'mazos'} ? ' es-actual'" th:href="@{/mazos}">Decks</a>
+      <a class="nav-enlace" th:classappend="${pagina == 'jugar'} ? ' es-actual'" th:href="@{/nueva-partida}">Play</a>
+      <a class="nav-enlace" th:classappend="${pagina == 'historial'} ? ' es-actual'" th:href="@{/historial}">History</a>
+    </nav>
+
+  </div>
+</header>
+
+<footer th:fragment="pie" class="pie">
+  <div class="contenedor pie-interior">
+    <span>Creature Nexus</span>
+    <a th:href="@{/reglas}">Game rules</a>
+  </div>
+</footer>
+</body>
+</html>

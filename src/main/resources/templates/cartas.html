@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Cards')}"></head>
+<body>
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('cartas')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div>
+        <h1>Cards</h1>
+        <p>Creatures available for your decks.</p>
+      </div>
+      <a class="boton boton-principal" th:href="@{/cartas/nueva}">New creature</a>
+    </div>
+
+    <div th:if="${error}" class="aviso aviso-error" role="alert">
+      <strong>Action not completed</strong><p th:text="${error}"></p>
+    </div>
+    <div th:if="${success}" class="aviso aviso-exito" role="status">
+      <strong>Action completed</strong><p th:text="${success}"></p>
+    </div>
+
+    <div class="barra-catalogo">
+      <nav class="filtro" aria-label="Filter by element">
+        <a th:class="${tipo == null} ? 'es-actual'" th:href="@{/cartas}">All</a>
+
+        <a th:class="${tipo == 'Fuego'} ? 'es-actual'" th:href="@{/cartas(tipo='Fuego')}"><span class="elemento es-fuego">Fire</span></a>
+        <a th:class="${tipo == 'Agua'} ? 'es-actual'" th:href="@{/cartas(tipo='Agua')}"><span class="elemento es-agua">Water</span></a>
+        <a th:class="${tipo == 'Planta'} ? 'es-actual'" th:href="@{/cartas(tipo='Planta')}"><span class="elemento es-planta">Grass</span></a>
+      </nav>
+      <span class="recuento" th:text="${cartas.size()} + ' creatures'"></span>
+    </div>
+
+    <div class="rejilla-cartas">
+      <article class="ficha" th:each="criatura : ${cartas}">
+        <div class="carta"
+             th:classappend="${criatura.element.name == 'Fuego'} ? ' es-fuego' : (${criatura.element.name == 'Agua'} ? ' es-agua' : ' es-planta')">
+          <span class="carta-coste" th:text="${criatura.cost}"></span>
+
+          <!-- Viene de @GetMapping("/cartas") -->
+          <header class="carta-cabecera">
+            <h3 class="carta-nombre" th:text="${criatura.name}"></h3>
+            <span class="elemento" th:classappend="${criatura.element.name == 'Fuego'} ? ' es-fuego' : (${criatura.element.name == 'Agua'} ? ' es-agua' : ' es-planta')"></span>
+          </header>
+
+          <!-- Imagen de la carta -->
+          <div class="carta-imagen"><img th:src="@{${criatura.image}}" th:alt="${criatura.name}"></div>
+          <dl class="carta-atributos">
+            <div><dt>Attack</dt><dd th:text="${criatura.attack}"></dd></div>
+            <div><dt>Defense</dt><dd th:text="${criatura.defense}"></dd></div>
+          </dl>
+
+        </div>
+
+        <!-- Viene de @GetMapping("/cartas") -->
+
+        <div class="ficha-acciones">
+          <span th:if="${!criatura.decks.isEmpty()}" class="ficha-bloqueo">In use in a deck</span>
+          <th:block th:if="${criatura.decks.isEmpty()}">
+            <a class="boton boton-peq" th:href="@{/cartas/{id}/editar(id=${criatura.id})}">Edit</a>
+            <form th:action="@{/cartas/{id}/eliminar(id=${criatura.id})}" method="post">
+              <button class="boton boton-peq boton-peligro" type="submit" onclick="return confirm('Delete this creature?')">Delete</button>
+            </form>
+          </th:block>
+        </div>
+
+      </article>
+    </div>
+
+    <div class="estado-vacio" th:if="${cartas.isEmpty()}">
+      <h3>No creatures match this filter</h3>
+      <a class="boton boton-principal" th:href="@{/cartas/nueva}">New creature</a>
+    </div>
+
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>

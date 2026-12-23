@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('New match')}"></head>
+<body>
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('jugar')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div><h1>New match</h1><p>Choose your alias, deck, and duration.</p></div>
+    </div>
+
+    <div th:if="${error}" class="aviso aviso-error" role="alert"><strong>Could not start</strong><p th:text="${error}"></p></div>
+
+    <div class="formulario-con-lateral">
+      <section class="tablero" aria-label="Match details">
+        <form th:if="${!personales.isEmpty()}" th:action="@{/nueva-partida}" method="post">
+
+          <div class="campo-grupo"><label for="alias">Your alias</label>
+
+            <!-- Especifica las reglas al registrar el alias del jugador -->
+            <input class="campo" id="alias" name="alias" th:maxlength="${maxAlias}" required></div>
+
+          <div class="campo-grupo">
+            <label for="mazoId">Your deck</label>
+            <select class="campo" id="mazoId" name="mazoId" required>
+              <option value="">Select a deck</option>
+              <option th:each="mazo : ${personales}" th:value="${mazo.id}" th:text="${mazo.name}"></option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="numeroRondas">Match type</label>
+            <select class="campo" id="numeroRondas" name="numeroRondas">
+              <option th:value="${rondasCortas}" th:text="'Short · ' + ${rondasCortas} + ' rounds'"></option>
+              <option th:value="${rondasNormales}" th:text="'Normal · ' + ${rondasNormales} + ' rounds'" selected></option>
+              <option th:value="${rondasLargas}" th:text="'Long · ' + ${rondasLargas} + ' rounds'"></option>
+            </select>
+          </div>
+
+          <div class="form-acciones">
+            <a class="boton" th:href="@{/mazos}">View my decks</a>
+            <button class="boton boton-principal" type="submit">Let's play</button>
+          </div>
+        </form>
+
+        <div class="estado-vacio" th:if="${personales.isEmpty()}">
+          <h3>You need a deck to play</h3>
+          <p th:text="'Create a valid deck of ' + ${maxCartasMazo} + ' cards.'"></p>
+          <a class="boton boton-principal" th:href="@{/mazos/nuevo}">New deck</a>
+        </div>
+      </section>
+
+      <aside class="tablero lateral" aria-label="How to play">
+        <h2>How to play</h2>
+        <ol class="pasos">
+          <li><strong>You receive cards</strong></li>
+          <li><strong>You choose one per round</strong></li>
+          <li><strong>Elemental power is applied</strong></li>
+          <li><strong>Your played card is discarded</strong></li>
+          <li><strong>Whoever wins the most rounds wins</strong></li>
+        </ol>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>

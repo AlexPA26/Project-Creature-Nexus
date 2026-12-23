@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Rules')}"></head>
+<body>
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div><h1>Combat rules</h1><p>The same rules apply to short, normal, and long matches.</p></div>
+    </div>
+
+    <section class="tablero" style="padding:24px">
+      <h2>Elemental advantages</h2>
+      <ul>
+        <!-- Modificable añadiendo elementos a la lista -->
+        <li>Fire beats Grass.</li>
+        <li>Grass beats Water.</li>
+        <li>Water beats Fire.</li>
+      </ul>
+      <p>The creature with the advantage receives <strong th:text="'+' + ${bonoElemental}"></strong>. The one at a disadvantage receives <strong th:text="${penalizacionElemental}"></strong>.</p>
+
+      <h2>Round calculation</h2>
+      <p th:text="'Power = attack + defense/' + ${divisorDefensa} + ' (rounded down) + elemental bonus.'"></p>
+      <p>The creature with higher power wins. If powers are equal, the round ends in a draw.</p>
+
+      <h2>End of match</h2>
+      <p th:text="'Matches are played over ' + ${rondasCortas} + ', ' + ${rondasNormales} + ', or ' + ${rondasLargas} + ' rounds. Whoever wins the most rounds wins; draws do not count.'"></p>
+
+      <h2>Decks and cards</h2>
+      <p th:text="'A valid deck has ' + ${maxCartasMazo} + ' distinct cards, maximum cost ' + ${maxCosteMazo} + ', and at least ' + ${minCartasElemento} + ' Fire, Water, and Grass cards.'"></p>
+    </section>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>

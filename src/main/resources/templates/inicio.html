@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Home')}"></head>
+<body>
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <section class="portada-inicio" aria-labelledby="titulo-inicio">
+      <div>
+
+        <h1 id="titulo-inicio">Choose your deck and fight!</h1>
+
+        <!-- Se ha hecho dinámico agarrando los datos del modelo por si se necesitan otras modificacioneas -->
+        <p th:text="'Build a Fire, Water, and Grass team and battle the computer for ' + ${rondasCortas} + ', ' + ${rondasNormales} + ', or ' +${rondasLargas} + ' rounds.'"></p>
+
+        <div class="portada-acciones">
+          <a class="boton boton-principal" th:href="@{/nueva-partida}">Play a match</a>
+          <a class="boton" th:href="@{/mazos}">Create a deck</a>
+        </div>
+
+      </div>
+
+      <div class="abanico" aria-hidden="true">
+
+        <article class="carta es-agua">
+          <span class="carta-coste">16</span>
+          <header class="carta-cabecera"><h3 class="carta-nombre">Blue Leviathan</h3><span class="elemento es-agua"></span></header>
+          <div class="carta-imagen"><img th:src="@{/img/criaturas/leviatan-azul.webp}" alt=""></div>
+          <dl class="carta-atributos"><div><dt>Attack</dt><dd>9</dd></div><div><dt>Defense</dt><dd>7</dd></div></dl>
+        </article>
+
+        <article class="carta es-fuego">
+          <span class="carta-coste">17</span>
+          <header class="carta-cabecera"><h3 class="carta-nombre">Fiery Dragon</h3><span class="elemento es-fuego"></span></header>
+          <div class="carta-imagen"><img th:src="@{/img/criaturas/dragon-igneo.webp}" alt=""></div>
+          <dl class="carta-atributos"><div><dt>Attack</dt><dd>9</dd></div><div><dt>Defense</dt><dd>8</dd></div></dl>
+        </article>
+
+        <article class="carta es-planta">
+          <span class="carta-coste">14</span>
+          <header class="carta-cabecera"><h3 class="carta-nombre">Ancient Ent</h3><span class="elemento es-planta"></span></header>
+          <div class="carta-imagen"><img th:src="@{/img/criaturas/ent-ancestral.webp}" alt=""></div>
+          <dl class="carta-atributos"><div><dt>Attack</dt><dd>4</dd></div><div><dt>Defense</dt><dd>10</dd></div></dl>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Menú de juego -->
+    <section class="seccion" aria-labelledby="titulo-secciones">
+      <div class="seccion-titulo"><h2 id="titulo-secciones">What would you like to do?</h2></div>
+
+      <ul class="menu-juego">
+        <li><a th:href="@{/cartas}"><strong>Cards</strong><span>Create and manage creatures.</span></a></li>
+        <li><a th:href="@{/mazos}"><strong>Decks</strong><span>Build your personal team.</span></a></li>
+        <li><a th:href="@{/nueva-partida}"><strong>Play</strong><span>Choose a deck and number of rounds.</span></a></li>
+        <li><a th:href="@{/historial}"><strong>History</strong><span>Review past matches.</span></a></li>
+        <li><a th:href="@{/reglas}"><strong>Rules</strong><span>Understand how a round is calculated.</span></a></li>
+      </ul>
+
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-reglas">
+      <div class="seccion-titulo"><h2 id="titulo-reglas">Quick summary</h2></div>
+      <div class="resumen-reglas">
+        <article class="tablero">
+          <h3>Valid deck</h3>
+
+          <ul>
+            <li th:text="${maxCartasMazo} + ' distinct cards'"></li>
+            <li th:text="'Total cost: ' + ${maxCosteMazo} + ' maximum'"></li>
+            <li th:text="${minCartasElemento} + ' cards of each element'"></li>
+          </ul>
+
+        </article>
+
+        <article class="tablero">
+          <h3>Match</h3>
+
+          <ul>
+            <li th:text="${rondasCortas} + ', ' + ${rondasNormales} + ', or ' +${rondasLargas} + ' rounds'"></li>
+            <li>One of your cards and one from the computer per round.</li>
+            <li>Whoever wins the most rounds wins.</li>
+          </ul>
+
+        </article>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>

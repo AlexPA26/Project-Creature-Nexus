@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Supuestos detallados de defensa - Creature Nexus (16:9 · 2 láminas)</title>
+  <style>
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #18202c;
+      color: #16202a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1536px;
+      height: 864px;
+      background: #f4f6fa;
+      border-radius: 8px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 4px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .slide-header h1,
+    .slide-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .page-tag {
+      font-size: 9.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 0.85fr 1.55fr;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3.5px 8px;
+      font-size: 7.5px;
+      line-height: 1.22;
+      flex-shrink: 0;
+    }
+
+    .columns {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      min-height: 0;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+      min-width: 0;
+    }
+
+    .sec-banner {
+      background: var(--c, #1e293b);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 2.5px 7px;
+      border-radius: 4px;
+    }
+
+    .card {
+      background: var(--bg, #ffffff);
+      border: 1.1px solid var(--c, #334155);
+      border-top: 3.5px solid var(--c, #334155);
+      border-radius: 5px;
+      padding: 3.5px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card h3 {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--title, var(--c, #0f172a));
+      line-height: 1.13;
+    }
+
+    .example {
+      font-size: 7.05px;
+      font-style: italic;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.78);
+      border-left: 2.5px solid var(--c, #334155);
+      padding: 1.5px 4.5px;
+      border-radius: 3px;
+      line-height: 1.15;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+
+    .dense .card {
+      padding: 2.5px 5px;
+      gap: 1.3px;
+    }
+
+    .dense .card h3 {
+      font-size: 10px;
+    }
+
+    .dense .example {
+      font-size: 6.5px;
+      padding: 1px 4px;
+      line-height: 1.1;
+    }
+
+    .dense .steps {
+      font-size: 10px;
+      line-height: 1.5;
+      gap: 0.65px;
+    }
+
+    .subblock {
+      margin-top: 1px;
+      padding-top: 1.5px;
+      border-top: 1px dashed var(--c, #64748b);
+      font-size: 6.75px;
+      line-height: 1.12;
+      color: #1e293b;
+    }
+
+    .dense .subblock {
+      font-size: 6.3px;
+      line-height: 1.08;
+    }
+
+    .subblock strong {
+      color: var(--title, var(--c, #0f172a));
+    }
+
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.93em;
+      background: rgba(15, 23, 42, 0.075);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        width: 16in;
+        height: 9in;
+        max-width: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LÁMINA 1 / 2 (ANVERSO): SUPUESTOS 1, 2 Y 3 -->
+  <section class="slide">
+
+    <div class="meta-strip">
+      <div>
+        <strong>Base del proyecto:</strong>
+        Parte del código actual del proyecto. No incluye supuestos sobre funcionalidades básicas ya implementadas.
+      </div>
+      <div>
+        <strong>Nomenclatura:</strong>
+        <code>(C) NombreClase: metodo()</code> clase Java y método ·
+        <code>(M) NombreClase</code> entidad JPA o atributo del modelo ·
+        <code>(R) NombreRepository: metodo()</code> repositorio JPA y consulta ·
+        <code>(H) archivo.html</code> plantilla Thymeleaf ·
+        <code>(JS) archivo.js</code> JavaScript.
+      </div>
+    </div>
+
+    <div class="columns">
+      <!-- COLUMNA 1: SUPUESTO 1 (PARTE 1) -->
+      <div class="col" style="--c:#1d4ed8; --bg:#eff6ff; --title:#1e3a8a;">
+        <div class="sec-banner">Supuesto 1: Filtrar historial por resultado y nombre (1/2)</div>
+        <div class="example"><strong>Resultado esperado:</strong> Combinar Resultados (Ganadas, Perdidas, Empatadas) y Nombre (alias). Ej.: solo partidas Ganadas cuyo alias contenga <code>Alex</code>.</div>
+
+        <article class="card">
+          <h3>1. Modelo y persistencia</h3>
+          <ol class="steps">
+            <li>1: (M) <code>MatchResult</code>: comprobar que existe <code>getResult()</code> y <code>getAlias()</code>.</li>
+            <li>2: Confirmar que <code>result</code> guarda exactamente <code>Victoria</code>, <code>Derrota</code> o <code>Empate</code>.</li>
+            <li>3: Confirmar que <code>alias</code> guarda el nombre escrito por el jugador.</li>
+            <li>4: No es necesario cambiar la tabla si los filtros usan esos dos campos existentes.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>2. Consultas JPA</h3>
+          <ol class="steps">
+            <li>1: (R) <code>MatchResultRepository</code>: añadir consultas nuevas para delegar filtros al repositorio.</li>
+            <li>2: Resultado: <code>findByResultOrderByFinishedAtDesc(String result)</code>.</li>
+            <li>3: Alias: <code>findByAliasContainingIgnoreCaseOrderByFinishedAtDesc(String alias)</code>.</li>
+            <li>4: Combinada: <code>findByResultAndAliasContainingIgnoreCaseOrderByFinishedAtDesc(String result, String alias)</code>.</li>
+            <li>5: Dejar preparada también alias sin resultado y resultado sin alias.</li>
+          </ol>
+          <div class="subblock">
+            <strong>Opciones útiles:</strong> <code>findByAliasContainingIgnoreCase(...)</code> · <code>findByResult(...)</code> · <code>findByResultAndAliasContainingIgnoreCase(...)</code>. Evitar devolver todas las partidas desde el servicio y filtrar en Java si Spring Data puede realizar la consulta.
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>3. Cambios en el servicio</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: history(...)</code>: modificar firma. Ej.: <code>history(Integer rounds, String result, String alias)</code>.</li>
+            <li>2: Mantener el filtro actual por rondas para que sea compatible.</li>
+            <li>3: Traducir visibles a reales: Ganadas → <code>Victoria</code>, Perdidas → <code>Derrota</code>, Empatadas → <code>Empate</code>.</li>
+            <li>4: Si resultado es <code>"Todas"</code> o nulo: no aplicar filtro por resultado.</li>
+            <li>5: Si alias está vacío o solo contiene espacios: no aplicar filtro por alias.</li>
+            <li>6: Aplicar consultas en orden: Resultado + alias · Solo resultado · Solo alias · Solo rondas · Sin filtros.</li>
+            <li>7: Limpiar el alias con <code>trim()</code> antes de enviarlo al repositorio.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- COLUMNA 2: SUPUESTO 1 (PARTE 2) -->
+      <div class="col" style="--c:#0369a1; --bg:#f0f9ff; --title:#075985;">
+        <div class="sec-banner">Supuesto 1: Filtrar historial por resultado y nombre (2/2)</div>
+
+        <article class="card">
+          <h3>4. Cambios en el controlador</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusController: mostrarHistorial(...)</code>: recibir los nuevos parámetros.</li>
+            <li>2: Añadir <code>@RequestParam(required = false) String resultado</code>.</li>
+            <li>3: Añadir <code>@RequestParam(required = false) String alias</code>.</li>
+            <li>4: Mantener <code>tipo</code> como filtro existente.</li>
+            <li>5: Validar <code>resultado</code>: solo <code>Todas</code>, <code>Ganadas</code>, <code>Perdidas</code> o <code>Empatadas</code>.</li>
+            <li>6: Si el resultado no está permitido: convertirlo a <code>null</code> o <code>Todas</code>.</li>
+            <li>7: Llamar a <code>service.history(tipo, resultado, alias)</code>.</li>
+            <li>8: Añadir al modelo: <code>tipo</code>, <code>resultado</code>, <code>alias</code> y <code>partidas</code>.</li>
+            <li>9: Mantener los filtros seleccionados al recargar la página.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>5. Cambios HTML</h3>
+          <ol class="steps">
+            <li>1: (H) <code>historial.html</code>: añadir un formulario GET.</li>
+            <li>2: Acción del formulario: <code>/historial</code>.</li>
+            <li>3: Añadir campo: <code>&lt;input type="text" name="alias"&gt;</code>.</li>
+            <li>4: Añadir selector de resultado: <code>Todas</code>, <code>Ganadas</code>, <code>Perdidas</code>, <code>Empatadas</code>.</li>
+            <li>5: Mantener ocultos o conservar los parámetros actuales de rondas.</li>
+            <li>6: Usar <code>th:value="${alias}"</code> para conservar el texto buscado.</li>
+            <li>7: Seleccionar el resultado actual con <code>th:selected</code>.</li>
+            <li>8: El filtro por rondas puede permanecer como navegación actual.</li>
+            <li>9: Añadir un botón <code>Filtrar</code>.</li>
+            <li>10: Añadir un botón o enlace <code>Limpiar filtros</code>.</li>
+            <li>11: Sin partidas: mantener <code>No hay partidas que mostrar</code>; cambiar a <code>No hay partidas que coincidan con los filtros</code> si hay filtros aplicados.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>6. Pruebas</h3>
+          <ol class="steps">
+            <li>1: Mostrar todas las partidas.</li>
+            <li>2: Filtrar solo Ganadas.</li>
+            <li>3: Filtrar solo Perdidas.</li>
+            <li>4: Filtrar solo Empatadas.</li>
+            <li>5: Buscar por alias exacto.</li>
+            <li>6: Buscar por parte del alias con mayúsculas o minúsculas.</li>
+            <li>7: Combinar resultado y alias.</li>
+            <li>8: Combinar los tres filtros: resultado, alias y rondas.</li>
+            <li>9: Buscar un alias inexistente.</li>
+            <li>10: Comprobar que no aparecen partidas abandonadas.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- COLUMNA 3: SUPUESTO 2 -->
+      <div class="col dense" style="--c:#7e22ce; --bg:#faf5ff; --title:#581c87;">
+        <div class="sec-banner">Supuesto 2: Añadir rareza a las criaturas</div>
+        <div class="example"><strong>Resultado esperado:</strong> Rarezas <code>Común</code>, <code>Épica</code> y <code>Legendaria</code>. Datos iniciales válidos y formulario impide valores distintos.</div>
+
+        <article class="card">
+          <h3>1. Modelo JPA</h3>
+          <ol class="steps">
+            <li>1: (M) <code>Creature</code>: añadir el atributo <code>rarity</code>.</li>
+            <li>2: Tipo recomendado: <code>String</code>.</li>
+            <li>3: Añadir <code>@Column(nullable = false)</code>.</li>
+            <li>4: Crear el getter <code>getRarity()</code>.</li>
+            <li>5: Crear el setter <code>setRarity(...)</code>.</li>
+          </ol>
+          <div class="subblock">Alternativo permitido: <code>rareza</code> (coherente en inglés o español con el proyecto).</div>
+        </article>
+
+        <article class="card">
+          <h3>2. Datos iniciales</h3>
+          <ol class="steps">
+            <li>1: (C) <code>InitialDataConfig: cargarCriaturas()</code>: ampliar cada fila del array.</li>
+            <li>2: Añadir columna <code>Común</code>, <code>Épica</code> o <code>Legendaria</code>.</li>
+            <li>3: Básicas → Común · Intermedias → Épica · Más fuertes o especiales → Legendaria.</li>
+            <li>4: Asignar al crear: <code>criatura.setRarity(fila[...]);</code>.</li>
+            <li>5: Si ya existe por <code>referenceCode</code>, comprobar que actualiza o conserva la rareza.</li>
+            <li>6: Mantener el método actual que evita duplicados por reinicio.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>3. Servicio</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: saveCreature(...)</code>: añadir parámetro <code>String rarity</code>.</li>
+            <li>2: Eliminar espacios al principio y al final.</li>
+            <li>3: Validar que no esté vacío.</li>
+            <li>4: Validar valor: <code>Común</code>, <code>Épica</code> o <code>Legendaria</code>.</li>
+            <li>5: Lanzar <code>IllegalArgumentException</code> si no es válido.</li>
+            <li>6: Creación: guardar la rareza recibida.</li>
+            <li>7: Edición: actualizar la rareza existente.</li>
+            <li>8: Mantener restricción: una criatura usada no puede modificarse.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>4. Controlador</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusController: crearCarta(...)</code>: recibir <code>@RequestParam String rareza</code>.</li>
+            <li>2: (C) <code>NexusController: editarCarta(...)</code>: recibir <code>@RequestParam String rareza</code>.</li>
+            <li>3: (C) <code>NexusController: crearCarta(...)</code>: pasar rareza a <code>saveCreature(...)</code>.</li>
+            <li>4: (C) <code>NexusController: editarCarta(...)</code>: pasar rareza a <code>saveCreature(...)</code>.</li>
+            <li>5: (C) <code>NexusController: formularioNuevaCarta(...)</code>: no necesita datos adicionales.</li>
+            <li>6: (C) <code>NexusController: formularioEditarCarta(...)</code>: ya contiene su rareza.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>5. Plantillas HTML</h3>
+          <ol class="steps">
+            <li>1: (H) <code>formulario-carta.html</code>: añadir selector <code>rarity</code> o <code>rareza</code>.</li>
+            <li>2: Contener las tres opciones válidas.</li>
+            <li>3: Marcar seleccionada la rareza existente al editar.</li>
+            <li>4: Usar <code>required</code>.</li>
+            <li>5: (H) <code>cartas.html</code>: mostrar la rareza en cada ficha.</li>
+            <li>6: (H) <code>combate.html</code>: mostrar la rareza si se pide.</li>
+            <li>7: (H) <code>resultado.html</code>: no es necesario salvo que se solicite.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>6. Pruebas</h3>
+          <ol class="steps">
+            <li>1: Crear criatura Común. 2: Crear Épica. 3: Crear Legendaria.</li>
+            <li>4: Enviar rareza inexistente por POST. 5: Editar rareza de criatura no usada.</li>
+            <li>6: Intentar modificar rareza de usada. 7: Reiniciar y comprobar persistencia.</li>
+            <li>8: Comprobar que el catálogo muestra la rareza.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- COLUMNA 4: SUPUESTO 3 -->
+      <div class="col dense" style="--c:#be123c; --bg:#fff1f2; --title:#9f1239;">
+        <div class="sec-banner">Supuesto 3: Cambiar tamaño y coste del mazo</div>
+        <div class="example">Incluye 8 → 12 (servicio, formulario y JS). Ej.: 12 cartas exactas, coste máx. 120, mín. 3 por elemento (mismos pasos si cambian valores).</div>
+
+        <article class="card">
+          <h3>1. Constantes del servicio</h3>
+          <ol class="steps">
+            <li>1–2: (C) <code>NexusService</code>: <code>MAX_CARTAS_DECK = 12</code>.</li>
+            <li>3–4: <code>MAX_COSTE_DECK = 120</code> · <code>MIN_CARTAS_ELEMENTO = 3</code>.</li>
+            <li>5–6: Sin constantes previas en validaciones; no dejar <code>8</code>, <code>100</code> o <code>2</code> en backend.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>2. Validación de creación</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: saveDeck(...)</code>: <code>cardIds.size() == MAX_CARTAS_DECK</code>.</li>
+            <li>2–3: La carta existe vía <code>findCreature(...)`; no repetir carta en el mazo.</li>
+            <li>4–6: <code>Creature.getCost() = ataque + defensa</code>; sumar únicas; rechazar si &gt; <code>MAX_COSTE_DECK</code>.</li>
+            <li>7–11: Contar Fuego, Agua y Planta; exigir ≥ <code>MIN_CARTAS_ELEMENTO</code> en cada uno; guardar solo si todo pasa.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>3. Validación de mazos existentes</h3>
+          <ol class="steps">
+            <li>1–3: (C) <code>NexusService: isValidDeck(...)</code>: nuevo n.º cartas, coste máx. y mín. por elemento.</li>
+            <li>4: (C) <code>NexusService: startMatch(...)</code>: rechazar mazos antiguos que no cumplan.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>4. Reparto de partida</h3>
+          <ol class="steps">
+            <li>1–3: (C) <code>NexusService: startMatch(...)</code>: reparto automático, <code>CARTAS_INICIALES_MANO</code>, barajar las 12.</li>
+            <li>4–6: Inicializar <code>hand</code> (primeras) y <code>available</code> (restantes); no perder ninguna carta.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>5. Controlador</h3>
+          <ol class="steps">
+            <li>1–4: (C) <code>NexusController: agregarReglasAlModelo(...)</code>: <code>maxCartasMazo=12</code>, <code>maxCosteMazo=120</code>, <code>minCartasElemento=3</code>.</li>
+            <li>5–6: <code>crearMazo(...)</code> usa <code>cartaIds</code>; <code>editarMazo(...)</code> valida el mismo tamaño.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>6. Plantillas HTML</h3>
+          <ol class="steps">
+            <li>1–3: (H) <code>formulario-mazo.html</code>: <code>maxCartasMazo</code>, coste máx. y mín. elemento dinámicos.</li>
+            <li>4–5: (H) <code>mazos.html</code>: límite coste · (H) <code>nueva-partida.html</code>: mazo válido de 12 cartas.</li>
+            <li>6–7: (H) <code>reglas.html</code>: reglas visibles; quitar textos fijos de 8 cartas o 100 puntos.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>7. JavaScript</h3>
+          <ol class="steps">
+            <li>1–3: (JS) <code>mazo.js</code>: leer <code>maxCartas</code>, <code>maxCoste</code> y <code>minElemento</code> desde <code>body</code>.</li>
+            <li>4–6: Deshabilitar al llegar a 12; recalcular coste total; contar Fuego, Agua y Planta.</li>
+            <li>7–8: Solo validación visual correcta; el servidor mantiene comprobaciones reales.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>8. Pruebas</h3>
+          <ol class="steps">
+            <li>1–4: Válido de 12 · intentar 11 · repetir carta · superar coste máximo.</li>
+            <li>5–7: Menos de 3 cartas de Fuego · de Agua · de Planta.</li>
+            <li>8–9: Confirmar que JS coincide con servicio · iniciar partida con mazo nuevo.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LÁMINA 2 / 2 (REVERSO): SUPUESTOS 4, 5, 6 Y 7 -->
+  <section class="slide">
+
+    <div class="columns">
+      <!-- COLUMNA 1: SUPUESTO 4 -->
+      <div class="col" style="--c:#0f766e; --bg:#f0fdfa; --title:#115e59;">
+        <div class="sec-banner">Supuesto 4: Añadir partidas de 9 rondas</div>
+        <div class="example"><strong>Resultado esperado:</strong> El selector debe permitir 9 rondas y la partida debe terminar después de 9.</div>
+
+        <article class="card">
+          <h3>1. Constantes</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService</code>: añadir <code>RONDAS_EXTRA_LARGAS = 9</code>.</li>
+            <li>2: Mantener las constantes de 3, 5 y 7.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>2. Validación</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: startMatch(...)</code>: aceptar 9 en la comprobación de rondas.</li>
+            <li>2: (C) <code>NexusController: iniciarPartida(...)</code>: recibir el número normal.</li>
+            <li>3: (C) <code>NexusController: mostrarHistorial(...)</code>: aceptar 9 en el filtro si se desea.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>3. Modelo y estado</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService.MatchState</code>: usar <code>rounds</code> para guardar 9.</li>
+            <li>2: (C) <code>NexusService: startMatch(...)</code>: guardar <code>rounds = 9</code>.</li>
+            <li>3: (C) <code>NexusService: startMatch(...)</code>: inicializar <code>currentRound = 1</code>.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>4. Combate</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: playRound(...)</code>: seguir jugando hasta ronda 9.</li>
+            <li>2: (C) <code>NexusService: playRound(...)</code>: finalizar cuando <code>currentRound &gt; rounds</code>.</li>
+            <li>3: (C) <code>NexusService: finishMatch(...)</code>: calcular victoria por 9 rondas.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>5. Thymeleaf</h3>
+          <ol class="steps">
+            <li>1: (H) <code>nueva-partida.html</code>: añadir opción de 9 rondas.</li>
+            <li>2: (H) <code>combate.html</code>: mostrar <code>Ronda X de 9</code>.</li>
+            <li>3: (H) <code>combate.html</code>: generar correctamente el indicador de las 9 rondas.</li>
+            <li>4: (H) <code>resultado.html</code>: mostrar <code>9 rondas</code>.</li>
+            <li>5: (H) <code>historial.html</code>: añadir filtro <code>Larga · 9 rondas</code>.</li>
+            <li>6: (H) <code>reglas.html</code>: añadir el texto de 9 rondas.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>6. Persistencia</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: finishMatch(...)</code>: guardar <code>matchResult.setRounds(9)</code>.</li>
+            <li>2: (R) <code>MatchResultRepository: findByRoundsOrderByFinishedAtDesc(...)</code>: sigue funcionando.</li>
+            <li>3: (C) <code>NexusController: mostrarHistorial(...)</code>: validar 9 como tipo permitido.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- COLUMNA 2: SUPUESTO 5 -->
+      <div class="col" style="--c:#b45309; --bg:#fffbeb; --title:#92400e;">
+        <div class="sec-banner">Supuesto 5: Añadir ronda de desempate</div>
+        <div class="example"><strong>Resultado esperado:</strong> Si al terminar las rondas normales hay empate, jugar una ronda adicional. Ej.: 5 rondas con 2-2 y 1 empate → jugar ronda 6.</div>
+
+        <article class="card">
+          <h3>1. Estado de partida</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService.MatchState</code>: añadir <code>tieBreakPending</code>.</li>
+            <li>2: (C) <code>NexusService.MatchState</code>: añadir <code>tieBreakPlayed</code>.</li>
+            <li>3: (C) <code>NexusService: startMatch(...)</code>: inicializar ambos valores en falso.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>2. Control del final normal</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: playRound(...)</code>: completar las rondas configuradas.</li>
+            <li>2: Cuando <code>currentRound &gt; rounds</code>: no llamar todavía a <code>finishMatch()</code> si el marcador está empatado.</li>
+            <li>3: Si <code>playerWins == rivalWins</code>: activar <code>tieBreakPending = true</code>.</li>
+            <li>4: Si hay ganador: finalizar normalmente.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>3. Resolver el desempate</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: playRound(...)</code>: permitir una ronda adicional si <code>tieBreakPending</code>.</li>
+            <li>2: Resolver la ronda con <code>resolveRound(...)</code>.</li>
+            <li>3: Si gana el jugador: incrementar <code>playerWins</code>.</li>
+            <li>4: Si gana el rival: incrementar <code>rivalWins</code>.</li>
+            <li>5: Si vuelve a haber empate: definir segunda regla (ej. nueva carta; recomendación: repetir el desempate hasta que haya ganador).</li>
+            <li>6: Marcar <code>tieBreakPlayed = true</code>.</li>
+            <li>7: Llamar a <code>finishMatch()</code> solo después de obtener ganador.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>4. Contador de ronda</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService: playRound(...)</code>: añadir la ronda extra sin alterar <code>rounds</code>.</li>
+            <li>2: Mostrar en (H) <code>combate.html</code>: <code>Ronda de desempate</code>.</li>
+            <li>3: Mantener <code>rounds</code> como el número configurado de la partida.</li>
+            <li>4: Añadir el dato extra a <code>MatchResult</code> solo si se debe persistir.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>5. Plantillas</h3>
+          <ol class="steps">
+            <li>1: (H) <code>combate.html</code>: detectar <code>tieBreakPending</code>.</li>
+            <li>2: Mostrar el indicador del desempate.</li>
+            <li>3: (H) <code>resultado.html</code>: indicar si se produjo un desempate.</li>
+            <li>4: (H) <code>historial.html</code>: opcionalmente añadir columna <code>Desempate</code>.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- COLUMNA 3: SUPUESTO 6 -->
+      <div class="col" style="--c:#991b1b; --bg:#fef2f2; --title:#7f1d1d;">
+        <div class="sec-banner">Supuesto 6: Modificar criatura que pertenece a un mazo</div>
+        <div class="example"><strong>Resultado esperado:</strong> Bloquear la modificación tanto desde el formulario como mediante una solicitud POST directa.</div>
+
+        <article class="card">
+          <h3>1. Vista</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusController: formularioEditarCarta(...)</code>: buscar la criatura.</li>
+            <li>2: Comprobar <code>carta.getDecks().isEmpty()</code>.</li>
+            <li>3: Si no está vacía: no mostrar el formulario, llamar a <code>mostrarCartas(...)</code> y mostrar <code>No se puede modificar una criatura que pertenece a un mazo.</code>.</li>
+            <li>4: (H) <code>cartas.html</code>: continuar mostrando <code>En uso en un mazo</code>.</li>
+            <li>5: Solo mostrar Editar y Eliminar si <code>criatura.decks.isEmpty()</code>.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>2. Protección de POST</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusController: editarCarta(...)</code>: llama a <code>saveCreature(...)</code>.</li>
+            <li>2: (C) <code>NexusService: saveCreature(..., creatureId)</code>: buscar la criatura.</li>
+            <li>3: Comprobar <code>creature.getDecks()</code> antes de actualizar nada.</li>
+            <li>4: Si no está vacío: lanzar <code>IllegalArgumentException</code>.</li>
+            <li>5: El controlador captura la excepción.</li>
+            <li>6: Redirige a <code>/cartas</code> y muestra el mensaje.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>3. Pruebas directas</h3>
+          <ol class="steps">
+            <li>1: Abrir <code>/cartas/{id}/editar</code> con una criatura usada.</li>
+            <li>2: Debe redirigir al catálogo.</li>
+            <li>3: Enviar directamente <code>POST /cartas/{id}</code>.</li>
+            <li>4: Debe rechazar cualquier modificación.</li>
+            <li>5: Cambiar nombre, ataque, defensa o elemento.</li>
+            <li>6: Comprobar que los datos originales siguen en MySQL.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- COLUMNA 4: SUPUESTO 7 -->
+      <div class="col dense" style="--c:#4338ca; --bg:#eef2ff; --title:#3730a3;">
+        <div class="sec-banner">Supuesto 7: Golpe crítico al atacar</div>
+        <div class="example"><strong>Resultado esperado:</strong> 1 posibilidad entre 14 de doble daño (si fuerza completa se duplica toda; si doble ataque solo el ataque). Recomendación: duplicar solo el ataque del atacante.</div>
+
+        <article class="card">
+          <h3>1. Fórmula base</h3>
+          <ol class="steps">
+            <li>Normal: <code>ataque + defensa/2 + bono elemental</code>.</li>
+            <li>Con crítico recomendado: <code>ataque * 2 + defensa/2 + bono elemental</code> (aplicado a quien ataca en esa comparación).</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>2. Estado aleatorio</h3>
+          <ol class="steps">
+            <li>1: (C) <code>NexusService</code>: reutilizar el atributo <code>random</code> existente.</li>
+            <li>2: Crear método: <code>private boolean isCriticalHit()</code>.</li>
+            <li>3: Implementación: <code>random.nextInt(14) == 0</code>.</li>
+            <li>4: Proporciona una probabilidad teórica de 1/14.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>3. Resolver la ronda</h3>
+          <ol class="steps">
+            <li>1–3: (C) <code>NexusService: resolveRound(...)</code>: calcular crítico del jugador y del rival de forma independiente.</li>
+            <li>4–5: Fuerza normal del jugador; si crítico, usar <code>playerCard.getAttack() * 2</code>.</li>
+            <li>6–7: Fuerza normal del rival; si crítico, usar <code>rivalCard.getAttack() * 2</code>.</li>
+            <li>8–10: Calcular bono elemental después del ataque; comparar fuerzas; mantener Victoria, Derrota o Empate.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>4. Resultado visible</h3>
+          <ol class="steps">
+            <li>1–3: (C) <code>NexusService.RoundResult</code>: añadir <code>boolean playerCritical</code>, <code>boolean rivalCritical</code> y modificar <code>explanation</code>.</li>
+            <li>4: Crítico jugador: <code>Golpe crítico: el ataque se duplica</code>.</li>
+            <li>5: Crítico rival: <code>El rival ha realizado un golpe crítico</code>.</li>
+            <li>6: Si ambos hacen crítico: mostrar ambos críticos.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>5. Plantillas HTML</h3>
+          <ol class="steps">
+            <li>1: (H) <code>combate.html</code>: mostrar información del crítico en <code>lastRound.explanation</code>.</li>
+            <li>2: Añadir clase visual si es crítico.</li>
+            <li>3–4: (H) <code>resultado.html</code> y (H) <code>historial.html</code>: no necesarios salvo que se pida persistir / añadir columna.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>6. Pruebas</h3>
+          <ol class="steps">
+            <li>1–3: Forzar crítico con <code>random.nextInt(14) == 0</code>; ataque se duplica; defensa y bono elemental se mantienen.</li>
+            <li>4–7: Crítico jugador · crítico rival · ambos simultáneos · sin crítico fórmula original.</li>
+            <li>8: Varias partidas y comprobar que ocurre ~1 vez cada 14 ataques.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Result')}"></head>
+<body>
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('jugar')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <!-- Esta parte determina si el jugador ha ganado, perdido o empatado -->
+
+    <section class="tablero resultado"
+             th:classappend="${resultado.result == 'Victoria'} ? ' resultado-victoria' : (${resultado.result == 'Derrota'} ? ' resultado-derrota' : ' resultado-empate')"
+             aria-label="Final result">
+      <h1 class="resultado-banda" th:text="${resultado.result == 'Victoria'} ? 'Victory!' : (${resultado.result == 'Derrota'} ? 'Defeat' : 'Draw')"></h1>
+      <p th:text="${resultado.alias} + ' won ' + ${resultado.playerWins} + ' rounds against ' + ${resultado.rivalWins} + ' from the computer.'"></p>
+
+      <div class="marcador-final">
+        <div><span th:text="${resultado.alias}"></span><strong th:text="${resultado.playerWins}"></strong></div>
+        <strong class="marcador-separador">-</strong>
+        <div><span>Computer</span><strong th:text="${resultado.rivalWins}"></strong></div>
+      </div>
+
+      <dl class="datos">
+        <dt>Match type</dt><dd th:text="${resultado.rounds} + ' rounds'"></dd>
+        <dt>Drawn rounds</dt><dd th:text="${resultado.draws}"></dd>
+        <dt>Your deck</dt><dd th:text="${resultado.playerDeckName}"></dd>
+        <dt>Rival deck</dt><dd th:text="${resultado.rivalDeckName}"></dd>
+      </dl>
+
+      <div class="resultado-acciones">
+        <a class="boton boton-principal" th:href="@{/nueva-partida}">Play again</a>
+        <a class="boton" th:href="@{/historial}">View history</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${editando} ? 'Edit deck' : 'New deck')}"></head>
+<body th:data-max-cartas="${maxCartasMazo}" th:data-max-coste="${maxCosteMazo}" th:data-min-elemento="${minCartasElemento}">
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('mazos')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div>
+        <ol class="migas"><li><a th:href="@{/mazos}">Decks</a></li><li th:text="${editando} ? 'Edit deck' : 'New deck'"></li></ol>
+        <h1 th:text="${editando} ? 'Edit deck' : 'New deck'"></h1>
+      </div>
+    </div>
+
+    <div class="formulario-con-lateral">
+      <section class="tablero" aria-label="Deck composition">
+        <form th:action="${editando} ? @{/mazos/{id}(id=${mazo.id})} : @{/mazos}" method="post">
+          <div class="campo-grupo">
+            <label for="nombre">Deck name</label>
+
+            <!-- Input de reglas del nombre del mazo -->
+            <input class="campo" id="nombre" name="nombre" th:value="${mazo.name}" th:maxlength="${maxNombreMazo}" required>
+
+          </div>
+
+          <fieldset class="seleccion">
+            <legend>Choose your cards</legend>
+            <p class="ayuda" th:text="'Select ' + ${maxCartasMazo} + ' distinct cards, with a maximum cost of ' + ${maxCosteMazo} + ' and at least ' + ${minCartasElemento} + ' of each element.'"></p>
+            <div class="lista-opciones">
+
+              <!-- carta(s) está en @GetMapping("/mazos/nuevo") -->
+              <label class="opcion"
+                     th:each="carta : ${cartas}"
+                     th:classappend="${carta.element.name == 'Fuego'} ? ' es-fuego' : (${carta.element.name == 'Agua'} ? ' es-agua' : ' es-planta')">
+                <input class="seleccion-carta" type="checkbox" name="cartaIds" th:value="${carta.id}"
+                       th:attr="data-coste=${carta.cost},data-elemento=${carta.element.name}"
+                       th:checked="${seleccionadas != null and seleccionadas.contains(carta.id)}">
+                <span class="opcion-nombre">
+                    <img th:src="@{${carta.image}}" th:alt="${carta.name}" style="width:58px;height:44px;object-fit:contain">
+                    <span th:text="${carta.name}"></span>
+                  </span>
+                <span class="opcion-datos" th:text="'Attack ' + ${carta.attack} + ', defense ' + ${carta.defense}"></span>
+                <span class="opcion-coste" th:text="${carta.cost}"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="tablero" style="margin-top:18px;padding:16px">
+            <p><strong>Selected cards:</strong> <span id="contador-cartas">0</span> / <span th:text="${maxCartasMazo}"></span></p>
+            <p><strong>Total cost:</strong> <span id="contador-coste">0</span> / <span th:text="${maxCosteMazo}"></span></p>
+            <p><strong>Fire:</strong> <span id="contador-fuego">0</span> &nbsp; <strong>Water:</strong> <span id="contador-agua">0</span> &nbsp; <strong>Grass:</strong> <span id="contador-planta">0</span></p>
+            <p class="ayuda" id="aviso-seleccion" hidden></p>
+          </div>
+
+          <div class="form-acciones">
+            <a class="boton" th:href="@{/mazos}">Cancel</a>
+            <button class="boton boton-principal" type="submit">Save deck</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="tablero lateral" aria-label="Deck rules">
+        <h2>Deck rules</h2>
+        <ul>
+          <li th:text="${maxCartasMazo} + ' distinct cards'"></li>
+          <li th:text="'Maximum cost ' + ${maxCosteMazo}"></li>
+          <li th:text="'At least ' + ${minCartasElemento} + ' Fire'"></li>
+          <li th:text="'At least ' + ${minCartasElemento} + ' Water'"></li>
+          <li th:text="'At least ' + ${minCartasElemento} + ' Grass'"></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+<script th:src="@{/js/mazo.js}" defer></script>
+</body>
+</html>

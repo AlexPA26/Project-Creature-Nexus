@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Combat')}"></head>
+<body class="pantalla-combate">
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('jugar')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div>
+        <h1 th:text="'Round ' + ${partida.currentRound} + ' of ' + ${partida.rounds}"></h1>
+        <p th:text="${partida.alias} + ' · ' + ${partida.playerDeck.name}"></p>
+      </div>
+    </div>
+
+    <section class="tablero marcador-partida" aria-label="Scoreboard">
+      <div class="contrincante"><strong th:text="${partida.alias}"></strong><span th:text="${partida.playerDeck.name}"></span></div>
+      <div class="marcador">
+        <span th:text="${partida.playerWins}"></span>
+        <span class="marcador-separador">-</span>
+        <span th:text="${partida.rivalWins}"></span>
+      </div>
+      <div class="contrincante contrincante-derecha"><strong>Computer</strong><span th:text="${partida.rivalDeck.name}"></span></div>
+
+      <ol class="rondas" aria-label="Rounds">
+        <li th:each="n : ${#numbers.sequence(1, partida.rounds)}"
+            th:class="${n < partida.currentRound} ? (${partida.roundResults[n-1].result == 'Victoria'} ? 'ronda ronda-ganada' : (${partida.roundResults[n-1].result == 'Derrota'} ? 'ronda ronda-perdida' : 'ronda ronda-empate')) : (${n == partida.currentRound} ? 'ronda ronda-actual' : 'ronda')"
+            th:text="${n}"></li>
+      </ol>
+    </section>
+
+    <div th:if="${error}" class="aviso aviso-error" role="alert" th:text="${error}"></div>
+
+    <div class="area-combate" id="zona-juego">
+      <section class="zona zona-mano" aria-labelledby="titulo-mano">
+        <div class="zona-titulo">
+          <h2 id="titulo-mano">Choose your card</h2>
+          <p th:text="${disponibles} + ' in hand · ' + ${restantes} + ' in deck · ' + ${descartadas} + ' discarded'"></p>
+        </div>
+
+        <div class="rejilla-mano">
+          <form class="jugada" th:each="carta : ${partida.hand}"
+                th:action="@{/combate/{id}/jugar(id=${partida.id})}" method="post">
+            <input type="hidden" name="cartaId" th:value="${carta.id}">
+            <article class="carta"
+                     th:classappend="${carta.element.name == 'Fuego'} ? ' es-fuego' : (${carta.element.name == 'Agua'} ? ' es-agua' : ' es-planta')">
+              <span class="carta-coste" th:text="${carta.cost}"></span>
+              <header class="carta-cabecera">
+                <h3 class="carta-nombre" th:text="${carta.name}"></h3>
+                <span class="elemento" th:classappend="${carta.element.name == 'Fuego'} ? ' es-fuego' : (${carta.element.name == 'Agua'} ? ' es-agua' : ' es-planta')"></span>
+              </header>
+              <div class="carta-imagen"><img th:src="@{${carta.image}}" th:alt="${carta.name}"></div>
+              <dl class="carta-atributos">
+                <div><dt>Attack</dt><dd th:text="${carta.attack}"></dd></div>
+                <div><dt>Defense</dt><dd th:text="${carta.defense}"></dd></div>
+              </dl>
+
+            </article>
+            <button class="boton boton-principal boton-ancho" type="submit">Play this card</button>
+          </form>
+        </div>
+      </section>
+
+      <section th:if="${partida.lastRound != null}" class="zona zona-resumen-ronda" aria-labelledby="titulo-ultima">
+        <div class="zona-titulo">
+          <h2 id="titulo-ultima" th:text="'Last round · ' + ${partida.lastRound.number}"></h2>
+          <span class="etiqueta"
+                th:classappend="${partida.lastRound.result == 'Victoria'} ? ' etiqueta-victoria' : (${partida.lastRound.result == 'Derrota'} ? ' etiqueta-derrota' : ' etiqueta-empate')"
+                th:text="${partida.lastRound.result}"></span>
+        </div>
+
+        <div class="ronda-anterior">
+          <div>
+            <article class="carta">
+              <span class="carta-coste" th:text="${partida.lastRound.playerCard.cost}"></span>
+              <header class="carta-cabecera"><h3 th:text="${partida.lastRound.playerCard.name}"></h3></header>
+              <dl class="carta-atributos">
+                <div><dt>Attack</dt><dd th:text="${partida.lastRound.playerCard.attack}"></dd></div>
+                <div><dt>Defense</dt><dd th:text="${partida.lastRound.playerCard.defense}"></dd></div>
+              </dl>
+            </article>
+            <p>Your card</p>
+          </div>
+
+          <span class="versus" aria-hidden="true">VS</span>
+
+          <!-- Partida está en @GetMapping("/combate/{id}") -->
+          <div>
+            <article class="carta">
+              <span class="carta-coste" th:text="${partida.lastRound.rivalCard.cost}"></span>
+              <header class="carta-cabecera"><h3 th:text="${partida.lastRound.rivalCard.name}"></h3></header>
+              <dl class="carta-atributos">
+                <div><dt>Attack</dt><dd th:text="${partida.lastRound.rivalCard.attack}"></dd></div>
+                <div><dt>Defense</dt><dd th:text="${partida.lastRound.rivalCard.defense}"></dd></div>
+              </dl>
+            </article>
+            <p>Computer's card</p>
+          </div>
+
+          <div class="tablero calculo">
+            <h3>Resolution</h3>
+            <p th:text="${partida.lastRound.explanation}"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="partida-pie">
+      <span>A card can only be played once.</span>
+      <form th:action="@{/combate/{id}/abandonar(id=${partida.id})}" method="post">
+        <button class="boton" type="submit" onclick="return confirm('Abandon the match?')">Abandon match</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>

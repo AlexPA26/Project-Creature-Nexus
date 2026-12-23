@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('History')}"></head>
+<body>
+<a class="salto-contenido" href="#contenido">Skip to content</a>
+<header th:replace="~{layout :: cabecera('historial')}"></header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div><h1>History</h1><p>Completed matches, from most recent to oldest.</p></div>
+      <a class="boton boton-principal" th:href="@{/nueva-partida}">New match</a>
+    </div>
+
+    <section class="zona" style="margin-bottom:36px" aria-label="Match filter">
+      <div class="zona-titulo"><h2>Match type</h2></div>
+      <nav class="filtro">
+        <a th:class="${tipo == null} ? 'es-actual'" th:href="@{/historial}">All</a>
+        <a th:class="${tipo == rondasCortas} ? 'es-actual'" th:href="@{/historial(tipo=${rondasCortas})}" th:text="'Short · ' + ${rondasCortas} + ' rounds'"></a>
+        <a th:class="${tipo == rondasNormales} ? 'es-actual'" th:href="@{/historial(tipo=${rondasNormales})}" th:text="'Normal · ' + ${rondasNormales} + ' rounds'"></a>
+        <a th:class="${tipo == rondasLargas} ? 'es-actual'" th:href="@{/historial(tipo=${rondasLargas})}" th:text="'Long · ' + ${rondasLargas} + ' rounds'"></a>
+      </nav>
+    </section>
+
+    <div class="tablero tabla-contenedor" th:if="${!partidas.isEmpty()}">
+      <table class="tabla">
+        <thead><tr><th>Date</th><th>Player</th><th>Their deck</th><th>Rival deck</th><th>Type</th><th class="num">Score</th><th class="num">Draws</th><th>Result</th></tr></thead>
+        <tbody>
+        <tr th:each="partida : ${partidas}">
+
+          <!-- partida está en el Controller dentro de @GetMapping("/combate/{id}") -->
+          <td><time th:text="${#temporals.format(partida.finishedAt, 'dd/MM/yyyy, HH:mm')}"></time></td>
+          <td><strong th:text="${partida.alias}"></strong></td>
+          <td th:text="${partida.playerDeckName}"></td>
+          <td th:text="${partida.rivalDeckName}"></td>
+          <td th:text="${partida.rounds} + ' rounds'"></td>
+          <td class="num" th:text="${partida.playerWins} + ' – ' + ${partida.rivalWins}"></td>
+          <td class="num" th:text="${partida.draws}"></td>
+          <td><span class="etiqueta" th:text="${partida.result}"
+                    th:classappend="${partida.result == 'Victoria'} ? ' etiqueta-victoria' : (${partida.result == 'Derrota'} ? ' etiqueta-derrota' : ' etiqueta-empate')"></span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="estado-vacio" th:if="${partidas.isEmpty()}">
+      <h3>No matches to display</h3>
+      <p>Abandoned matches are not saved.</p>
+      <a class="boton boton-principal" th:href="@{/nueva-partida}">New match</a>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{layout :: pie}"></footer>
+</body>
+</html>
